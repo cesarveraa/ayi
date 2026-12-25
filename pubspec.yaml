@@ -1,0 +1,29 @@
+name: ayi
+description: "Compara cómo llegar en minibús, bus, teleférico o taxi."
+publish_to: "none"
+version: 2.0.0+1
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - datos/ciudad.json
+  fonts:
+    - family: Dosis
+      fonts:
+        - asset: fuentes/Dosis-500.ttf
+          weight: 500
+        - asset: fuentes/Dosis-700.ttf
+          weight: 700
