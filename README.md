@@ -2,8 +2,6 @@
 
 App para comparar cómo llegar en minibús, bus, teleférico o taxi: cuánto tarda, cuánto cuesta y cuánto CO₂ emite cada opción.
 
-![Un viaje en teleférico con transbordo, comparado con taxi, bus y minibús](docs/ayi.png)
-
 ## Qué hace
 
 - Se elige la salida y el destino en el mapa o en una lista.
