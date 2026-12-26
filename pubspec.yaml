@@ -1,7 +1,7 @@
 name: ayi
-description: "Compara cómo llegar en minibús, bus, teleférico o taxi."
+description: "Compara cómo llegar en minibús, PumaKatari, teleférico o taxi por La Paz y El Alto."
 publish_to: "none"
-version: 2.0.0+1
+version: 3.0.0+3
 
 environment:
   sdk: ^3.8.0
@@ -9,6 +9,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_map: ^8.4.0
+  geolocator: ^14.2.0
+  http: ^1.7.0
+  latlong2: ^0.10.1
   shared_preferences: ^2.3.0
 
 dev_dependencies:
@@ -19,7 +25,10 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - datos/ciudad.json
+    - datos/lugares.tsv
+    - datos/red_ejemplo.json
+    - datos/tarifas.json
+    - imagenes/
   fonts:
     - family: Dosis
       fonts:

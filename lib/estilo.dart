@@ -1,63 +1,97 @@
 import 'package:flutter/material.dart';
 
-/// Colores de la app de 2024: pizarra y crema del logo, y el verde de sus botones.
+/// Los colores de la app de 2024: barras celestes, botones verdes y el logo menta.
 abstract final class Estilo {
-  static const pizarra = Color(0xFF4E5555);
-  static const crema = Color(0xFFF3E8C4);
   static const verde = Color(0xFF00796B);
-  static const tinta = Color(0xFF263238);
+  static const menta = Color(0xFF3FCBAA);
+  static const rojo = Color(0xFFC62828);
+  static const _celeste = Color(0xFFB3E5FC);
+  static const _celesteFuerte = Color(0xFF81D4FA);
+  static const redondo = Radius.circular(30);
 
-  static ThemeData tema() {
-    const letra = TextStyle(fontFamily: 'Dosis', fontWeight: FontWeight.w700, fontSize: 19);
-    final forma = RoundedRectangleBorder(borderRadius: BorderRadius.circular(10));
+  static ThemeData claro() => _tema(
+    ColorScheme.fromSeed(seedColor: verde, primary: verde, surface: Colors.white, onSurface: const Color(0xFF212121), error: rojo),
+    barra: _celeste,
+    abajo: _celesteFuerte,
+    elegido: const Color(0xFF0D47A1),
+  );
+
+  static ThemeData oscuro() => _tema(
+    ColorScheme.fromSeed(
+      seedColor: verde,
+      brightness: Brightness.dark,
+      primary: const Color(0xFF26A69A),
+      onPrimary: Colors.black,
+      surface: const Color(0xFF212121),
+    ),
+    barra: Colors.black,
+    abajo: Colors.black,
+    elegido: const Color(0xFF64B5F6),
+  );
+
+  static ThemeData _tema(ColorScheme colores, {required Color barra, required Color abajo, required Color elegido}) {
+    const letra = TextStyle(fontFamily: 'Dosis', fontWeight: FontWeight.w700, fontSize: 18);
+    final sobreAbajo = colores.onSurface.withValues(alpha: .75);
     return ThemeData(
       fontFamily: 'Dosis',
-      colorScheme: ColorScheme.fromSeed(seedColor: verde, primary: verde, surface: Colors.white, onSurface: tinta),
-      scaffoldBackgroundColor: Colors.white,
+      colorScheme: colores,
+      scaffoldBackgroundColor: colores.surface,
       textTheme: const TextTheme(
-        bodyMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w500, height: 1.3),
-        bodyLarge: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
-        titleLarge: TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
-      ).apply(bodyColor: tinta, displayColor: tinta, fontFamily: 'Dosis'),
-      filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(textStyle: letra, shape: forma, minimumSize: const Size(48, 48))),
-      textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(textStyle: letra, foregroundColor: verde, minimumSize: const Size(48, 48))),
-      dialogTheme: const DialogThemeData(backgroundColor: Colors.white),
-      bottomSheetTheme: const BottomSheetThemeData(backgroundColor: Colors.white),
+        bodySmall: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+        bodyMedium: TextStyle(fontSize: 17, fontWeight: FontWeight.w500, height: 1.3),
+        bodyLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+        titleMedium: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+        titleLarge: TextStyle(fontSize: 23, fontWeight: FontWeight.w700),
+        headlineMedium: TextStyle(fontSize: 32, fontWeight: FontWeight.w700),
+      ).apply(bodyColor: colores.onSurface, displayColor: colores.onSurface, fontFamily: 'Dosis'),
+      appBarTheme: AppBarTheme(backgroundColor: barra, foregroundColor: colores.onSurface, centerTitle: true, scrolledUnderElevation: 0),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: abajo,
+        surfaceTintColor: Colors.transparent,
+        indicatorColor: Colors.white.withValues(alpha: colores.brightness == Brightness.light ? .55 : .14),
+        height: 72,
+        iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(color: s.contains(WidgetState.selected) ? elegido : sobreAbajo)),
+        labelTextStyle: WidgetStateProperty.resolveWith((s) => letra.copyWith(fontSize: 14, color: s.contains(WidgetState.selected) ? elegido : sobreAbajo)),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(5),
+          borderSide: BorderSide(color: colores.outline),
+        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(5)),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(5),
+          borderSide: BorderSide(color: elegido, width: 3),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(textStyle: letra, shape: const StadiumBorder(), minimumSize: const Size(64, 52)),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(textStyle: letra, minimumSize: const Size(48, 48)),
+      ),
+      snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
     );
   }
 }
 
-/// El logo de Ayi: un bus de frente que también es una A.
+/// El logo de 2024: la A es un bus de frente.
 class Logo extends StatelessWidget {
-  const Logo({super.key, this.lado = 40});
+  const Logo({super.key, required this.alto});
 
-  final double lado;
+  final double alto;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(size: Size.square(lado), painter: const _Bus());
+  Widget build(BuildContext context) => Image.asset(
+    'imagenes/logo.png',
+    height: alto,
+    semanticLabel: 'AYI',
+    // El menta sobre celeste casi no se ve: en claro va en el verde de los botones.
+    color: Theme.of(context).brightness == Brightness.light ? Estilo.verde : Estilo.menta,
+  );
 }
 
-class _Bus extends CustomPainter {
-  const _Bus();
-
-  @override
-  void paint(Canvas c, Size s) {
-    c.scale(s.width / 100);
-    final fondo = Paint()..color = Estilo.crema, bus = Paint()..color = Estilo.pizarra;
-    c.drawRRect(RRect.fromLTRBR(0, 0, 100, 100, const Radius.circular(20)), fondo);
-    c.drawRRect(
-      RRect.fromLTRBAndCorners(16, 14, 84, 84, topLeft: const Radius.circular(16), topRight: const Radius.circular(16)),
-      bus,
-    );
-    for (final r in const [Rect.fromLTRB(39, 19, 61, 24), Rect.fromLTRB(29, 28, 71, 31), Rect.fromLTRB(29, 34, 71, 49), Rect.fromLTRB(29, 61, 71, 85), Rect.fromLTRB(16, 74, 84, 76)]) {
-      c.drawRect(r, fondo);
-    }
-    for (final x in [22.5, 77.5]) {
-      c.drawCircle(Offset(x, 55), 3.6, fondo);
-      c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(x, 81), width: 13, height: 10), const Radius.circular(2.5)), bus);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_Bus v) => false;
-}
+void avisar(BuildContext context, Object texto) => ScaffoldMessenger.of(context)
+  ..hideCurrentSnackBar()
+  ..showSnackBar(SnackBar(content: Text('$texto')));
