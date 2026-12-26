@@ -1,6 +1,6 @@
 # Ayi
 
-App para comparar cómo llegar en minibús, bus, teleférico o taxi: cuánto tarda, cuánto cuesta y cuánto CO₂ emite cada opción. Se puede probar en [cesarveraa.github.io/ayi](https://cesarveraa.github.io/ayi/).
+App para comparar cómo llegar en minibús, bus, teleférico o taxi: cuánto tarda, cuánto cuesta y cuánto CO₂ emite cada opción.
 
 ![Un viaje en teleférico con transbordo, comparado con taxi, bus y minibús](docs/ayi.png)
 
