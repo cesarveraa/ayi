@@ -73,7 +73,7 @@ En 2026 se rehizo con las pantallas y los colores de la primera versión, sobre 
 
 ## Equipo
 
-La versión de 2024 la hicimos Cesar Vera y Christian Mendoza. La versión de 2026 es de Cesar Vera.
+La versión de 2024 la hicimos Cesar Vera, Christian Mendoza y Jhulianna Tarqui. La versión de 2026 es de Cesar Vera.
 
 Mapa, lugares y recorridos: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), con licencia ODbL. Letra: [Dosis](https://fonts.google.com/specimen/Dosis), con licencia OFL.
 
